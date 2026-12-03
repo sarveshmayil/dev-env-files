@@ -77,7 +77,7 @@ ZSH_THEME="robbyrussell"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git)
+plugins=(git uv virtualenv python)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -136,6 +136,9 @@ if [ -f ~/.bash_aliases ]; then
     source ~/.bash_aliases
 fi
 
+# fzf: ctrl+t file picker, ctrl+r history picker, alt+c cd picker.
+source <(fzf --zsh)
+
 eval "$(tirith init --shell zsh)"
 
 alias dim="docker images"
@@ -157,4 +160,4 @@ function rgf() {
         rg --files "$2" | rg "$1"
     fi
 }
-}
+
